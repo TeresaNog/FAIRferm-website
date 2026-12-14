@@ -54,7 +54,7 @@ dir.create(output_dir, showWarnings = FALSE, recursive = TRUE)
 alpha <- read_delim(
   alpha_file,
   delim = NULL,
-  locale = locale(decimal_mark = ","),
+  locale = locale(decimal_mark = "."),
   show_col_types = FALSE,
   trim_ws = TRUE
 )
@@ -62,7 +62,7 @@ alpha <- read_delim(
 metadata <- read_delim(
   metadata_file,
   delim = NULL,
-  locale = locale(decimal_mark = ","),
+  locale = locale(decimal_mark = "."),
   show_col_types = FALSE,
   trim_ws = TRUE
 )
@@ -470,9 +470,11 @@ make_figure <- function(metric) {
       theme_bw(base_size = 10) +
       theme(
         plot.title = element_text(face = "bold"),
-        legend.position = "right",
+        legend.position = "bottom",
         legend.title = element_text(size = 8),
         legend.text = element_text(size = 7),
+        legend.key.width = grid::unit(0.45, "cm"),
+        legend.spacing.x = grid::unit(0.12, "cm"),
         axis.text.x = element_blank(),
         axis.ticks.x = element_blank()
       )
@@ -557,14 +559,14 @@ make_figure <- function(metric) {
       )
   })
 
-  # Center the three box plots in the upper row; place four scatter plots below
+  # Use the full figure width for the three categorical box plots.
+  # The previous layout added spacer columns on both sides, making each
+  # panel too narrow. Three equal columns give each panel one third
+  # of the available width.
   top_row <- wrap_plots(
-    plot_spacer(),
-    boxplot_list[[1]],
-    boxplot_list[[2]],
-    boxplot_list[[3]],
-    plot_spacer(),
-    ncol = 5
+    boxplot_list,
+    ncol = 3,
+    widths = c(1, 1, 1)
   )
 
   figure_title <- plot_annotation(
@@ -574,7 +576,7 @@ make_figure <- function(metric) {
   if (length(scatter_list) > 0) {
     bottom_row <- wrap_plots(scatter_list, ncol = 4)
     figure <- top_row / bottom_row +
-      plot_layout(heights = c(1, 1)) +
+      plot_layout(heights = c(1.25, 1)) +
       figure_title
   } else {
     figure <- top_row + figure_title
@@ -590,17 +592,17 @@ figure_ITS <- make_figure("ITS")
 ggsave(
   file.path(output_dir, "alpha_diversity_16S_metadata_plots.png"),
   figure_16S,
-  width = 13,
-  height = 8.7,
-  dpi = 200
+  width = 16,
+  height = 10,
+  dpi = 300
 )
 
 ggsave(
   file.path(output_dir, "alpha_diversity_ITS_metadata_plots.png"),
   figure_ITS,
-  width = 13,
-  height = 8.7,
-  dpi = 200
+  width = 16,
+  height = 10,
+  dpi = 300
 )
 
 # Display figures in the RStudio Plots pane
@@ -608,3 +610,4 @@ print(figure_16S)
 print(figure_ITS)
 
 message("Figures and statistical tables saved to: ", output_dir)
+
