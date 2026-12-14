@@ -3,6 +3,7 @@ name: Generate renv lockfile
 on:
   push:
     branches:
+      - main
       - add-renv-environment
     paths-ignore:
       - "renv.lock"
