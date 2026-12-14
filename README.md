@@ -49,7 +49,7 @@ your-project/
     ├── alpha-diversity.r
     ├── beta-diversity.r
     ├── metabolomics_heatmap.r 
-    └── metagenomics_heatmap.r 
+    └── taxonomy_heatmap.r 
 ```
 
 Only include the files needed for the analyses you intend to run. The beta-diversity analysis requires both tax tables. The metagenomics heatmap can run with the 16S table alone; the ITS table is optional.
@@ -132,15 +132,15 @@ data/metabolomics_heatmap_results/
 
 Keep only one metabolite `.xlsx` workbook in the data directory so the script can identify it unambiguously.
 
-### Metagenomics heatmaps
+### Taxonomy heatmaps
 
 ```bash
-Rscript scripts/metagenomics.heatmap.r data
+Rscript scripts/taxonomy_heatmap.r data
 ```
 
 The script detects the 16S tax table and, when present, the ITS tax table. Treatment labels are inferred from the sample-name prefix before the first number. It detects numeric and categorical metadata features and includes them as heatmap annotations.
 
-The `data/metagenomics_heatmap_results/` folder contains:
+The `data/taxonomy_heatmap_results/` folder contains:
 
 - `16S_taxonomy_heatmap_top100_clustered_metadata.png`
 - `ITS_taxonomy_heatmap_top100_clustered_metadata.png` (when an ITS table is present)
@@ -153,7 +153,7 @@ After placing all required inputs in `data/`, run:
 Rscript scripts/alpha-diversity.r data/alpha_diversity.csv data/metadata.csv data/alpha_diversity_results
 Rscript scripts/beta-diversity.r data
 Rscript scripts/metabolomics_heatmap.r data
-Rscript scripts/metagenomics.heatmap.r data
+Rscript scripts/taxonomy_heatmap.r data
 ```
 
 Each script reports the location of its output files when it finishes. Check that sample IDs match across the relevant input files if an analysis reports missing or unmatched samples.
@@ -174,7 +174,7 @@ Each script reports the location of its output files when it finishes. Check tha
     source("../scripts/alpha-diversity.r")
     source("../scripts/beta-diversity.r")
     source("../scripts/metabolomics_heatmap.r")
-    source("../scripts/metagenomics.heatmap.r")
+    source("../scripts/taxonomy_heatmap.r")
     ```
     
     You can also open a script in the editor and click **Source**. Run the alpha-diversity script only after `alpha_diversity.csv` and `metadata.csv` are in the working directory. The other three scripts also read their input files from the working directory.
