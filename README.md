@@ -1,4 +1,4 @@
-# FAIRferm-website
+# FAIRferm
 
 FAIR-compliant workflows and bioinformatics pipelines for time-series analysis of microbiome and metabolomics data in plant-based food fermentation
 
