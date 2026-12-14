@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - add-renv-environment
+    paths-ignore:
+      - "renv.lock"
+      - ".Rprofile"
+      - "renv/activate.R"
   workflow_dispatch:
 
 permissions:
