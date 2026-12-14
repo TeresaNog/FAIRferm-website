@@ -1,6 +1,6 @@
 # Taxonomic heatmaps for 16S and optional ITS
 # Run from the data directory or pass it as the first argument:
-# Rscript metagenomics_heatmap.r <data_directory>
+# Rscript taxonomy_heatmap.r <data_directory>
 
 required_packages <- c("pheatmap", "readr")
 missing_packages <- required_packages[
@@ -45,7 +45,7 @@ if (is.na(tax_files[["ITS"]])) {
   message("ITS tax table not found; processing 16S only.")
 }
 data_dir <- dirname(metadata_file)
-output_dir <- file.path(data_dir, "metagenomics_heatmap_results")
+output_dir <- file.path(data_dir, "taxonomy_heatmap_results")
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 
 read_auto <- function(file) {
