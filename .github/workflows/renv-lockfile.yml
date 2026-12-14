@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: renv-lockfile-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   generate-lockfile:
     runs-on: ubuntu-latest
