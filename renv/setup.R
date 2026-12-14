@@ -1,4 +1,4 @@
-# Initialize the renv environment and generate renv.lock.
+# Update the project's renv library and lockfile.
 # Run from the repository root with: Rscript renv/setup.R
 
 if (!requireNamespace("renv", quietly = TRUE)) {
@@ -19,5 +19,5 @@ packages <- c(
   "pheatmap"
 )
 
-renv::install(packages, repos = "https://cloud.r-project.org")
-renv::snapshot(prompt = FALSE)
+renv::install(packages)
+renv::snapshot(type = "all", prompt = FALSE)
