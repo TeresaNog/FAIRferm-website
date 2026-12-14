@@ -183,3 +183,30 @@ Each script reports the location of its output files when it finishes. Check tha
 5. Find the generated files in the result folders inside `data/`, such as `data/beta_diversity_results/` and `data/metagenomics_heatmap_results/`. Use the **Files** pane in RStudio to open the folders or view the PNG files.
 
 RStudio's **Source** button runs a script in the current R session, so its working directory determines where the script looks for input data. If the script reports that an input file is missing, check the working directory with `getwd()` and confirm that the filenames and capitalization match exactly.
+
+
+## Reproducible R environment
+
+This repository uses [renv](https://rstudio.github.io/renv/) to record the R package
+environment used by the analysis scripts.
+
+From the repository root, open the project in R/RStudio and restore the recorded
+package versions with:
+
+```r
+install.packages("renv")
+renv::restore()
+```
+
+The `.Rprofile` file activates the project library when R starts. The
+`renv.lock` file records the R version and package versions. To update the lockfile
+after intentionally changing package dependencies, run:
+
+```r
+renv::snapshot()
+```
+
+The lockfile is a starting point for reproducing the R package environment; system
+libraries (for example, Linux development libraries needed to compile packages)
+must still be installed separately. The lockfile should be regenerated and tested
+on the target R version/platform before publishing a versioned release.
