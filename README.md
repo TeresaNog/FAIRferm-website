@@ -190,23 +190,33 @@ RStudio's **Source** button runs a script in the current R session, so its worki
 This repository uses [renv](https://rstudio.github.io/renv/) to record the R package
 environment used by the analysis scripts.
 
-From the repository root, open the project in R/RStudio and restore the recorded
-package versions with:
+### First-time setup
+
+From the repository root, run:
+
+```bash
+Rscript renv/setup.R
+```
+
+This installs the packages imported by the four analysis scripts and generates
+`renv.lock` with the versions resolved on that machine. Commit the generated
+`renv.lock` file to the repository so that other users can restore the same
+package versions.
+
+### Recreate an existing environment
+
+Once `renv.lock` has been generated and committed, run:
 
 ```r
 install.packages("renv")
 renv::restore()
 ```
 
-The `.Rprofile` file activates the project library when R starts. The
-`renv.lock` file records the R version and package versions. To update the lockfile
-after intentionally changing package dependencies, run:
+The `.Rprofile` file activates the project library when R starts. To update the
+lockfile after intentionally changing package dependencies, run
+`renv::snapshot()`.
 
-```r
-renv::snapshot()
-```
-
-The lockfile is a starting point for reproducing the R package environment; system
-libraries (for example, Linux development libraries needed to compile packages)
-must still be installed separately. The lockfile should be regenerated and tested
-on the target R version/platform before publishing a versioned release.
+System libraries (for example, Linux development libraries needed to compile
+packages) must still be installed separately. The lockfile should be generated
+and tested on the R version/platform selected for the project before publishing
+a versioned release.
