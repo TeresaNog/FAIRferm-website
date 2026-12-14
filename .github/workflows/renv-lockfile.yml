@@ -1,0 +1,38 @@
+name: Generate renv lockfile
+
+on:
+  push:
+    branches:
+      - add-renv-environment
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-lockfile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - name: Initialise renv and generate lockfile
+        env:
+          R_PROFILE_USER: /dev/null
+        run: |
+          Rscript -e 'install.packages("renv", repos = "https://cloud.r-project.org"); renv::init(bare = TRUE, load = TRUE, restart = FALSE); renv::install(c("ggplot2", "ggpubr", "patchwork", "readr", "dplyr", "tidyr", "stringr", "vegan", "gridExtra", "readxl", "pheatmap")); renv::snapshot(type = "all", prompt = FALSE)'
+
+      - name: Commit lockfile and activation files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .Rprofile renv/activate.R renv.lock
+          if ! git diff --cached --quiet; then
+            git commit -m "Add renv lockfile and project activation"
+            git push
+          fi
