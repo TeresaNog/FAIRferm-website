@@ -1,0 +1,21 @@
+
+{
+  "title": "FAIRferm: FAIRifying microbiome-metabolome time-series data from food fermentation processes",
+  "description": "FAIRferm aims to improve the findability, accessibility, interoperability and reusability of microbiome and metabolome time-series data generated in food fermentation processes.",
+  "creators": [
+    {
+      "name": "Nogueira, Teresa",
+      "affiliation": "INIAV - Instituto Nacional de Investigação Agrária e Veterinária, Portugal"
+    }
+  ],
+  "keywords": [
+    "FAIR data",
+    "Food fermentation",
+    "Microbiome",
+    "Metabolomics",
+    "Metagenomics",
+    "Data management",
+    "Reproducible research"
+  ],
+  "upload_type": "software"
+}
