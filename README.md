@@ -1,6 +1,8 @@
 # FAIRferm
 
-FAIR-compliant workflows and bioinformatics pipelines for time-series analysis of microbiome and metabolomics data in plant-based food fermentation
+The FAIR-compliant workflows and bioinformatics pipelines developed for the time-series analysis of microbiome and metabolomics data in plant-based food fermentation are part of the **FAIRferm project**, within the **ELIXIR Biodiversity, Food Security and Pathogens (BFSP) Scientific Programme**.
+
+More information: https://elixir-europe.org/how-we-work/scientific-programme/science/bfsp/fairferm
 
 ### FAIRferm analysis scripts
 
