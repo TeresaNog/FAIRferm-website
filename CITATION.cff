@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: "Nogueira"
     given-names: "Teresa"
-  orcid: "https://orcid.org/0000-0002-0059-5177"
+    orcid: "https://orcid.org/0000-0002-0059-5177"
 version: 1.0.0
 doi: 10.5281/zenodo.1234
 date-released: 2026-12-17
