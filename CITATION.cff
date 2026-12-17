@@ -7,7 +7,7 @@ authors:
     given-names: "Teresa"
     orcid: "https://orcid.org/0000-0002-0059-5177"
 version: 1.0.0
-doi: 10.5281/zenodo.1234
+doi: 10.5281/zenodo.25335368
 date-released: 2026-12-17
 url: "https://github.com/TeresaNog/FAIRferm-workflow"
 license: MIT
