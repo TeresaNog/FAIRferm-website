@@ -220,3 +220,16 @@ System libraries (for example, Linux development libraries needed to compile
 packages) must still be installed separately. The lockfile should be generated
 and tested on the R version/platform selected for the project before publishing
 a versioned release.
+
+
+## AI-assisted development
+
+AI-assisted coding tools, including OpenAI Codex,
+were used to support the development of parts of this project,
+including code generation, debugging and code refinement.
+
+All AI-assisted code was reviewed, tested and integrated
+under the responsibility of the project author.
+
+The project author retains responsibility for the software's
+functionality, scientific validity and documentation.
