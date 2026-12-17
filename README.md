@@ -222,7 +222,8 @@ and tested on the R version/platform selected for the project before publishing
 a versioned release.
 
 
-## AI-assisted development
+
+### AI-assisted development
 
 AI-assisted coding tools, including OpenAI Codex,
 were used to support the development of parts of this project,
